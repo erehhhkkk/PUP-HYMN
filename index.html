@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUP Hymn - Official Website</title>
+    <style>
+        :root {
+            --bg: #f4f4f4;
+            --card: white;
+            --text: #333;
+            --dim: #bbb;
+            --pup-red: #800000;
+            --pup-gold: #ffd700;
+            --footer-border: #ccc;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            width: 100vw;
+            overflow: hidden; 
+            background-color: var(--bg); 
+            color: var(--text); 
+        }
+
+        /* Header */
+        .header { 
+            width: 100%; 
+            background: linear-gradient(to right, #800000, #b30000); 
+            height: 65px; 
+            display: flex; 
+            align-items: center; 
+            padding: 0 40px; 
+            border-bottom: 4px solid var(--pup-gold); 
+            box-sizing: border-box; 
+            color: white;
+            justify-content: flex-start;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+            gap: 20px;
+        }
+
+        .header img { height: 45px; width: auto; }
+        .header-text { font-weight: bold; letter-spacing: 2px; font-size: 1.1rem; }
+
+        /* Layout */
+        .content { 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1; 
+            padding: 10px 0;
+        }
+
+        h2 { 
+            margin: 0 0 10px 0; 
+            font-size: 1.8rem; 
+            letter-spacing: 3px;
+            color: var(--pup-red);
+        }
+
+        /* Lyrics Container */
+        .lyrics-container { 
+            width: 600px; 
+            height: 320px; 
+            border: 1px solid var(--dim); 
+            position: relative; 
+            overflow: hidden; 
+            background: var(--card); 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        #lyrics-wrapper { 
+            position: absolute; 
+            width: 100%; 
+            top: 130px; /* Initial starting position to center first line */
+            left: 0; 
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); 
+        }
+
+        .lyric-line { 
+            font-size: 1.4rem; 
+            height: 60px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dim); 
+            text-align: center;
+            transition: all 0.4s; 
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .active-line { 
+            color: var(--pup-red) !important; 
+            font-weight: bold; 
+            transform: scale(1.1); 
+        }
+
+        /* Player UI */
+        .player-bar { 
+            width: 600px; 
+            background: #222; 
+            margin: 15px 0; 
+            padding: 15px 25px; 
+            border-radius: 15px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .controls-row { display: flex; align-items: center; gap: 20px; }
+
+        #progress-container { 
+            flex-grow: 1; 
+            height: 8px; 
+            background: #444; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            position: relative;
+        }
+
+        #progress-fill { 
+            height: 100%; 
+            background: var(--pup-gold); 
+            width: 0%; 
+            border-radius: 10px; 
+        }
+
+        .bottom-controls { display: flex; gap: 10px; justify-content: center; }
+
+        button { 
+            background: #444; border: none; color: white; cursor: pointer; 
+            padding: 8px 15px; border-radius: 6px; transition: 0.2s;
+        }
+
+        button.active { background: var(--pup-gold); color: black; font-weight: bold; }
+        #playBtn { background: var(--pup-red); font-weight: bold; min-width: 100px; }
+
+        footer {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text);
+            background-color: var(--bg);
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="PUPLogo.png" alt="PUP Logo">
+        <div class="header-text">POLYTECHNIC UNIVERSITY OF THE PHILIPPINES</div>
+    </div>
+
+    <div class="content">
+        <h2>PUP HYMN</h2>
+
+        <div class="lyrics-container">
+            <div id="lyrics-wrapper">
+                <div class="lyric-line">. . . . .</div>
+                <div class="lyric-line">Sintang Paaralan</div>
+                <div class="lyric-line">Tanglaw ka ng bayan</div>
+                <div class="lyric-line">Pandayan ng isip ng kabataan</div>
+                <div class="lyric-line">Kami ay dumating nang salat sa yaman</div>
+                <div class="lyric-line">Hanap na dunong ay iyong alay</div>
+                <div class="lyric-line">Ang layunin mong makatao</div>
+                <div class="lyric-line">Dinarangal ang Pilipino</div>
+                <div class="lyric-line">Ang iyong aral, diwa, adhikang taglay</div>
+                <div class="lyric-line">PUP, aming gabay</div>
+                <div class="lyric-line">Paaralang dakila</div>
+                <div class="lyric-line">PUP, pinagpala</div>
+                <div class="lyric-line">Gagamitin ang karunungan</div>
+                <div class="lyric-line">Mula sa iyo, para sa bayan</div>
+                <div class="lyric-line">Ang iyong aral, diwa, adhikang taglay</div>
+                <div class="lyric-line">PUP, aming gabay</div>
+                <div class="lyric-line">Paaralang dakila</div>
+                <div class="lyric-line">PUP, pinagpala</div>
+            </div>
+        </div>
+
+        <div class="player-bar">
+            <div class="controls-row">
+                <button id="playBtn">PLAY ▶</button>
+                <div id="progress-container">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="bottom-controls">
+                <button class="speed-btn" data-speed="0.5">0.5x</button>
+                <button class="speed-btn active" data-speed="1.0">1.0x</button>
+                <button class="speed-btn" data-speed="2.0">2.0x</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Copyright © 2026 Polytechnic University of the Philippines
+    </footer>
+
+    <audio id="hymnAudio" src="Imno.mp3"></audio>
+
+    <script>
+        const audio = document.getElementById('hymnAudio');
+        const wrapper = document.getElementById('lyrics-wrapper');
+        const playBtn = document.getElementById('playBtn');
+        const progressFill = document.getElementById('progress-fill');
+        const progressContainer = document.getElementById('progress-container');
+        const lines = document.querySelectorAll('.lyric-line');
+        const speedBtns = document.querySelectorAll('.speed-btn');
+
+        // Timestamps in seconds
+        const syncData = [0, 12, 15, 18, 24, 29, 36, 41, 47, 53, 56, 61, 68, 74, 81, 86, 90, 95];
+
+        speedBtns.forEach(btn => {
+            btn.onclick = () => {
+                audio.playbackRate = parseFloat(btn.dataset.speed);
+                speedBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            };
+        });
+
+        progressContainer.onclick = (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        };
+
+        function update() {
+            if (!audio.paused) {
+                // Progress Bar
+                const progress = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = progress + "%";
+
+                // Sync Lyrics
+                let activeIndex = 0;
+                for (let i = 0; i < syncData.length; i++) {
+                    if (audio.currentTime >= syncData[i]) activeIndex = i;
+                }
+
+                lines.forEach((line, idx) => {
+                    if (idx === activeIndex) {
+                        line.classList.add('active-line');
+                        const lineHeight = 60; 
+                        // Move the wrapper so the active line stays in the middle of the 320px box
+                        const offset = idx * lineHeight;
+                        wrapper.style.transform = `translateY(-${offset}px)`;
+                    } else {
+                        line.classList.remove('active-line');
+                    }
+                });
+            }
+            requestAnimationFrame(update);
+        }
+
+        playBtn.onclick = () => {
+            if (audio.paused) { 
+                audio.play(); 
+                playBtn.innerHTML = "PAUSE ⏸"; 
+                update(); 
+            } else { 
+                audio.pause(); 
+                playBtn.innerHTML = "PLAY ▶"; 
+            }
+        };
+
+        audio.onended = () => { 
+            playBtn.innerHTML = "PLAY ▶"; 
+            progressFill.style.width = "0%";
+            wrapper.style.transform = `translateY(0px)`;
+        };
+    </script>
+</body>
+</html>
